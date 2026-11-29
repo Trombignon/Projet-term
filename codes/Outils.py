@@ -30,8 +30,8 @@ class SpriteSheet:
         assert isinstance(scale, int) or isinstance(scale, float), "Le dernier argument n'est pas un entier ni un float"
         
         image = pygame.surface((width, height), pygame.SRCALPHA)
-        image.blit(self.spritesheet, (0,0), (x, y, w, h))
-        image = pygame.transform.scale(image, (w * scale, h * scale))
+        image.blit(self.spritesheet, (0,0), (position_x, position_y, width, height))
+        image = pygame.transform.scale(image, (width * scale, height * scale))
         return image
     
     
