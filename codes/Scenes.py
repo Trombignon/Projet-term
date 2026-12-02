@@ -18,11 +18,11 @@ class SceneJeu:
         self.jeu = jeu
         self.image1 = pygame.image.load("../images/PERSO-32.png")
         self.image1 = pygame.transform.scale(self.image1, (128, 128))
-        self.perso1 = Joueur(50, 50, self.image1)
+        self.perso1 = Joueur(50, 50, self.image1, 10)
         
         self.image2 = pygame.image.load("../images/PERSO-24.png")
         self.image2 = pygame.transform.scale(self.image2, (96, 96))
-        self.perso2 = Joueur(160, 50, self.image2)
+        self.perso2 = Joueur(160, 50, self.image2, 200)
         
     
     def handle_events(self, event):
@@ -41,7 +41,7 @@ class SceneJeu:
         """
         Méthode pour mettre a jour l'etat de la classe SceneJeu.
         """
-        pass
+        self.perso1.update(dt)
     
     
     def dessiner(self, surface):
