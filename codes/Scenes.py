@@ -1,6 +1,7 @@
 import pygame
 from Joueur import Joueur
 from Niveau import Niveau
+from Outils import SpriteSheet, dessiner_bouton, afficher_texte
 
 
 class SceneJeu:
@@ -16,13 +17,9 @@ class SceneJeu:
         """
         #assert isinstance(jeu, Jeu), "La variable mit en parametre n'est pas l'objet Jeu()"
         self.jeu = jeu
-        self.image1 = pygame.image.load("../images/PERSO-32.png")
-        #self.image1 = pygame.transform.scale(self.image1, (128, 128))
-        self.perso1 = Joueur(50, 50, self.image1, 10)
-        
-        self.image2 = pygame.image.load("../images/PERSO-24.png")
-        self.image2 = pygame.transform.scale(self.image2, (96, 96))
-        self.perso2 = Joueur(160, 50, self.image2, 10)
+        self.image1 = pygame.image.load("../images/PERSO-37.png")
+        self.image1 = pygame.transform.scale(self.image1, (128, 48*4))
+        self.perso1 = Joueur(50, 50, self.image1)
         
     
     def handle_events(self, event):
@@ -34,14 +31,14 @@ class SceneJeu:
         """
         if event.type == pygame.KEYUP:
             if event.key == pygame.K_ESCAPE:
-                self.jeu.set_running(False)
+                self.jeu.set_scene(MenuPrincipale(self.jeu))
                 
     
     def update(self, dt):
         """
         Méthode pour mettre a jour l'etat de la classe SceneJeu.
         """
-        self.perso2.update(dt)
+        self.perso1.update(dt)
     
     
     def dessiner(self, surface):
@@ -51,6 +48,58 @@ class SceneJeu:
         Paramètre:
         surface: prends une surface en paramètre tel que ecran
         """
-        surface.fill("blue")
+        surface.fill("white")
         self.perso1.dessiner(surface)
-        self.perso2.dessiner(surface)
+        
+    
+
+class MenuPrincipale:
+    
+    def __init__(self, jeu):
+        
+        self.jeu = jeu
+        self.eglise = pygame.image.load("../images/church.png")
+        
+    
+    def handle_events(self, event):
+        
+        if event.type == pygame.KEYUP:
+            if event.key == pygame.K_ESCAPE:
+                self.jeu.set_running(False)
+            
+    
+    def update(self, dt):
+        
+        pass
+        
+    
+    def dessiner(self, surface):
+        
+        surface.fill("white")
+        afficher_texte("HEAVEN'S GATE", self.jeu.get_largeur_ecran()//2 - 700, 50, "black", surface)
+        if dessiner_bouton("Commencer", self.jeu.get_largeur_ecran()//2 - 200, 450, 400, 100, "black", (75,75,75), "white", surface):
+            self.jeu.set_scene(SceneJeu(self.jeu))
+        
+        if dessiner_bouton("Quitter", self.jeu.get_largeur_ecran()//2 - 200, 650, 400, 100, "black", (75,75,75), "white", surface):
+            self.jeu.set_running(False)
+        
+    
+
+class intro:
+    
+    def __init__(self, jeu):
+        self.jeu = jeu
+        
+        
+    def handle_events(self, event):
+        if event.type == pygame.KEYUP:
+            if event.key == pygame.K_ESCAPE:
+                self.jeu.set_scene(MenuPrincipale(self.jeu))
+                
+    
+    def update(self, dt):
+        pass
+    
+    
+    def dessiner(self, surface):
+        surface.fill("white")

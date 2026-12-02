@@ -1,11 +1,9 @@
 import pygame
-from Scenes import SceneJeu
+from Scenes import MenuPrincipale
 
 pygame.init()
 
-Native_resolution = (320, 180)
-screen = pygame.display.set_mode((1920, 1080))
-clock = pygame.time.Clock()
+
 
 class Jeu:
     """
@@ -20,13 +18,31 @@ class Jeu:
         Ne prends aucun paramètres.
         """
         self.running = True
-        self.surface = pygame.Surface(Native_resolution, pygame.SRCALPHA)
-        self.scene = SceneJeu(self)
         
+        self.taille_ecran = pygame.display.get_desktop_sizes()[0]
+        self.ecran = pygame.display.set_mode(self.taille_ecran)
+        self.clock = pygame.time.Clock()
         
+        self.scene = MenuPrincipale(self)
+        
+    
+    def get_largeur_ecran(self):
+        """
+        Getter pour la largeur de l'ecran pygame.
+        """
+        return self.taille_ecran[0]
+    
+    
+    def get_hauteur_ecran(self):
+        """
+        Getter pour la hauteur de l'ecran pygame.
+        """
+        return self.taille_ecran[1]
+    
+    
     def set_running(self, run):
         """
-        Méthode pour changer la valeur de self.running.
+        Setter pour changer la valeur de self.running.
         
         Parmètre:
         run (bool): prends un boolèen en paramètre
@@ -38,12 +54,11 @@ class Jeu:
     
     def set_scene(self, new_scene):
         """
-        Méthode pour changer la scene a une nouvelle scene.
+        Setter pour changer la scene a une nouvelle scene.
         
         Parmètre:
         Prends un object en paramètre
         """
-        assert isinstance(new_scene, SceneJeu), "La variable mit en paramètre n'est pas un object Scene"
         self.scene = new_scene
         
     
@@ -55,6 +70,7 @@ class Jeu:
         dt (float): une variable de type float
         """
         assert isinstance(dt, float), "dt n'est pas correct"
+        
         self.scene.update(dt)
         
     
@@ -62,7 +78,7 @@ class Jeu:
         """
         Méthode qui dessine le status
         """
-        self.scene.dessiner(screen)
+        self.scene.dessiner(self.ecran)
         
     
     def lancer_boucle(self):
@@ -71,7 +87,7 @@ class Jeu:
         """
         while self.running:
             
-            dt = clock.tick(60) / 1000
+            dt = self.clock.tick(60) / 1000
             
             for event in pygame.event.get():
                 
