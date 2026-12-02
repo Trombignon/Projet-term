@@ -5,11 +5,11 @@ import pygame
 class Joueur:
 
     ### ---constructeur--- ###
-    def __init__(self, position_x, position_y, image, vitesse):
+    def __init__(self, position_x, position_y, image):
         self.position_x = position_x #position horizontale
         self.position_y = position_y #position verticale
         self.image = image
-        self.vitesse = vitesse  # pixels par seconde
+        self.vitesse = 200# pixels par seconde
 
     ### ---getters--- ###
     def get_position_x(self):
