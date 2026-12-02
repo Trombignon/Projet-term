@@ -28,9 +28,16 @@ class Joueur:
     def set_image(self, nv_image):
         self.image = nv_image
 
-    def update(self, dt):
-        touches = pygame.key.get_pressed()
+    def update(self, dt:float):
+        """
+        methode qui permet de deplacer le personnage sur la map
 
+        entree: dt -> temps que dur un frame, pas encore utilise
+        
+
+        
+        """
+        touches = pygame.key.get_pressed()
         if touches[pygame.K_LEFT]:
             self.position_x -= self.vitesse
         if touches[pygame.K_RIGHT]:
