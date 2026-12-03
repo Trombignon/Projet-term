@@ -14,11 +14,11 @@ class SpriteSheet:
         self.nom_fichier = os.path.join("..", "images", "spritesheets", nom_fichier)
         self.spritesheet =  pygame.image.load(self.nom_fichier).convert_alpha()
         self.meta_data = self.nom_fichier.replace(".png", ".json")
-        with open(self.meta_data) as fichier:
-            self.donnees = json.load(fichier)
+        #with open(self.meta_data) as fichier:
+            #self.donnees = json.load(fichier)
         
     
-    def get_image(self, position_x, position_y, width, height, scale):
+    def get_image(self, position_x, position_y, width=32, height=32, scale=1):
         """
         Méthode pour charger une certaine image dans le spritesheet à partir
         de sa position et sa taille, et la tansforme à l'echelle requis.
@@ -29,7 +29,7 @@ class SpriteSheet:
         assert isinstance(height, int), "Le quatrieme argument n'est pas un entier"
         assert isinstance(scale, int) or isinstance(scale, float), "Le dernier argument n'est pas un entier ni un float"
         
-        image = pygame.surface((width, height), pygame.SRCALPHA)
+        image = pygame.Surface((width, height), pygame.SRCALPHA)
         image.blit(self.spritesheet, (0,0), (position_x, position_y, width, height))
         image = pygame.transform.scale(image, (width * scale, height * scale))
         return image
@@ -38,6 +38,12 @@ class SpriteSheet:
     def parse(self, nom_image):
         pass
     
+    
+    def assigner_cle(self, nb_colones, nb_lignes):
+        dico = {}
+        for y in range(nb_lignes):
+            for i in range(nb_colones):
+                dico[str(i)] = self.get_image(i*32,)
     
 
 def dessiner_bouton(texte, x, y, largeur, hauteur, couleur1, couleur2, couleurtexte, fenetre, action=None, visible=True):
