@@ -65,4 +65,5 @@ class Joueur:
         """
         surface.blit(self.image, (self.position_x, self.position_y))
 
-    def colision(self
+    def colision(self):
+        pass
