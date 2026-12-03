@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "columns": 4,
+  "negativeSpacingEnabled": false,
+  "backgroundColor": "transparent",
+  "manualCellSizeEnabled": false,
+  "manualCellWidth": 64,
+  "manualCellHeight": 64,
+  "hueShift": 0,
+  "saturationShift": 0,
+  "brightnessShift": 0,
+  "contrastShift": 0,
+  "sepiaAmount": 0,
+  "invertEnabled": false,
+  "layers": [
+    {
+      "id": "cbc12eaf-da96-4166-aad1-6999d4dc9cb2",
+      "name": "Base",
+      "visible": true,
+      "locked": false,
+      "sprites": [
+        {
+          "id": "0fbc83ab-c091-47b1-89a8-b47ee24a6cfc",
+          "width": 128,
+          "height": 64,
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "flipX": false,
+          "flipY": false,
+          "base64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABACAYAAADS1n9/AAAEGklEQVR4AeyZPW7cMBCFabd2UqQKAjhp3BgBnD5IF8DIdXKAXMxALpHGTTpfwak3+giMvR79cSlSpMQB/DDicPSGfHpLLdbnn969OWh8/vj+IGBOrokxY+45BjyCm5ubw93dXTBS1zvnDgnQUUT/pegfzXHOsi8vL5yAcWoINzE1t/EtU8AbYBlF/+6np39O0J/tZx4fH10ouDu0lrq5euZbRhYD8EkXzIl7dXXlxsC9Y3ND+Zh67mkZWQzQsqBb23sSA8hxT9yaAK2vN4kB5Lgnti7o1vafxABb27St1znRIMoAHPUCIYqNfFMfA5xjc0P5mHruaRlRBuCoFywVb+jb/FiOXmNzQ/mQempaRpQBWhZsb3sPMoAc98S9CdD6foIMIMc9sXXB9rb/IAPsbdO2nxcFBg3AUS94KU13JdzEoW/zYzlWMDY3lA+pp6Ykuv+EOtD9l9NHrueQsnbQABz1ghziCDfx+Ns7vY7Hc9cp6uFoCXqvgwbQRTberwLeABzFghxbFW5iDv4tc8qriz3I9VxMWesNwFEsgDw1hJuYmnvrfPo1x350bmq8tN4bAJKU4JMuSMlrXOkVyGIAPumCuSUfH3fUHo/nrlPUw9EyshjgFEGnjjc9B6/OTY1D6qlpGUkMIMc9sWUxt7j3JAaQ4564RRFKrlm/5liLzk2NQ+uFQ9cnMQCkhjgFpl5hzMFKDMWp9VEG4KgX0NCwXQWiDMBRL1i6dTmaQiK9QuqkJqSempYRZAD5tBNTizV1tNFral7PxdRzT8sIMoB82okti7XHvQcZYI8br2VP8roai6xzbG4of2q9GQDFCkO/yqbGLHVqXs/N1Q8agHe9AILUEG5iam7je63A3Oj864cLd/vWPePXjy8OkBcw//PbtQPkGAuoJS9jmScHZCzz1APyxPv7+7MxPDw8jM4d3eO6a4+u3kcZz0XqO4HOEqCjiPvr1hCyx+ea1PX+BPh+e+2A3gI5kCuveW28vgLeAOu3tY61KGAGqOVJFFqHGaCQ8LW0NQPU8iQKrcMMUEj4WtqaAWp5EonXEUpnBghVaqd1ZoCdPtjQbfUM8PvPXwc0ATmQK695bbyOAj0D8Msf0O3JgVx5zWvjdRToGWCdttalFgXMALU8iULrMAMUEr6Wtt4AfLkDelHkQK685rXxcgVOZfAG4Msd0DeTA7nymtfG6yvgDbB+W+tYiwJmgFqeRKF1mAEKCV9LWzNALU+i0DrMAIWEr6WtGaCWJ1FoHWaAQsKnbhvLZwaIVW4n9/UMwC9/QO+PHMiV17w2XkeBngH45Q/o9uRArrzmtfE6CvQMsE5b61KLAmaAWp5EoXV4A/BuB3oN5ECuvOa18foKeAPwbge6PTmQK695bby+At4A67e1jqkUWMrzHwAA//92JDcDAAAABklEQVQDAJLiCHXj+0k0AAAAAElFTkSuQmCC",
+          "name": "sprite_1.png"
+        }
+      ]
+    }
+  ]
+}
