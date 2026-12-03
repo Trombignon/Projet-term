@@ -89,7 +89,19 @@ class intro:
     
     def __init__(self, jeu):
         self.jeu = jeu
-        self.cultiste = pygame.image.load("../images/cult_guy1.png")
+        
+        self.cultiste1 = pygame.image.load("../images/cult_guy1.png")
+        self.cultiste1 = pygame.transform.scale(image_cult_guy1, (728, 560))
+        self.cultiste2 = pygame.image.load("../images/cult_guy.png")
+        self.cultiste2 = pygame.transform.scale(image_cult_guy2, (728, 560))
+        cult_guy1 = False
+        cultguy_timer = 0
+        cultguy_delay = 250
+        texte1_affiche = False
+        texte2_affiche = False
+
+        texte1 = "we are heaven's gate."
+        texte2 = "welcome"
         
         
     def handle_events(self, event):

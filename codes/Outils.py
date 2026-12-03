@@ -136,7 +136,7 @@ def afficher_texte(texte, x, y, couleur, fenetre):
         
     
 
-def display_text_animation(string, x, y, previous_text="", previous_x=0, previous_y=0):
+def display_text_animation(string, x, y, fenetre, previous_text="", previous_x=0, previous_y=0):
     text = ""
 
     for lettre in string:
