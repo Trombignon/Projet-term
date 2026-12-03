@@ -89,6 +89,7 @@ class intro:
     
     def __init__(self, jeu):
         self.jeu = jeu
+        self.cultiste = pygame.image.load("../images/cult_guy1.png")
         
         
     def handle_events(self, event):
