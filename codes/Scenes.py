@@ -1,7 +1,8 @@
 import pygame
 from Joueur import Joueur
 from Niveau import Niveau
-from Outils import SpriteSheet, dessiner_bouton, afficher_texte
+from Outils import SpriteSheet, dessiner_bouton, afficher_texte, display_text_animation
+from Cultist import Cultist
 
 
 class SceneJeu:
@@ -19,7 +20,7 @@ class SceneJeu:
         self.jeu = jeu
         self.image1 = pygame.image.load("../images/PERSO-37.png")
         self.image1 = pygame.transform.scale(self.image1, (64, 48*2))
-        self.perso1 = Joueur(50, 50, self.image1)
+        self.perso1 = Joueur(50, 400, self.image1)
         
         self.niveau_sols = Niveau("map_floor.csv", "spritesheet1.png", 50, 50)
         self.niveau_murs = Niveau("map_walls.csv", "spritesheet1.png", 50, 50)
@@ -61,29 +62,40 @@ class SceneJeu:
     
 
 class MenuPrincipale:
-    
+    """
+    Classe pour gerer le menu principale du jeu.
+    """
     def __init__(self, jeu):
-        
+        """
+        Constructeur qui initalise la variable jeu pour acceder a ses getters
+        et setters.
+        """
         self.jeu = jeu
-        self.eglise = pygame.image.load("../images/church.png")
         
     
     def handle_events(self, event):
-        
+        """
+        Methode pour gerer tout les evenements qui se passe dans cette
+        classe.
+        """
         if event.type == pygame.KEYUP:
             if event.key == pygame.K_ESCAPE:
                 self.jeu.set_running(False)
             
     
     def update(self, dt):
-        
+        """
+        Methode pour mettre a jour l'etat du jeu.
+        """
         pass
         
     
     def dessiner(self, surface):
-        
+        """
+        Methode qui gere l'affichage de cette classe.
+        """
         surface.fill("white")
-        afficher_texte("HEAVEN'S GATE", self.jeu.get_largeur_ecran()//2 - 700, 50, "black", surface)
+        afficher_texte("HEAVEN'S GATE", self.jeu.get_largeur_ecran()//2 - 700, 50, "black", surface, 200)
         if dessiner_bouton("Commencer", self.jeu.get_largeur_ecran()//2 - 200, 450, 400, 100, "black", (75,75,75), "white", surface):
             self.jeu.set_scene(Intro(self.jeu))
         
@@ -93,18 +105,27 @@ class MenuPrincipale:
     
 
 class Intro:
-    
+    """
+    Classe qui gere la scene d'introduction.
+    """
     def __init__(self, jeu):
+        """
+        Constructeur pour initailiser les variables importantes de cette
+        classe.
+        """
         self.jeu = jeu
         
-        self.cultiste1 = pygame.image.load("../images/cult_guy1.png")
-        self.cultiste1 = pygame.transform.scale(self.cultiste1, (728, 560))
-
-        texte1 = "we are heaven's gate."
-        texte2 = "welcome"
+        self.cultiste = Cultist(self.jeu.get_largeur_ecran()//2 - 364, 500)
+        self.bulle = pygame.image.load("../images/text_bubble.png")
+        
+        self.texte3 = "<< Espace pour continuer >>"
         
         
     def handle_events(self, event):
+        """
+        Methode pour gerer les evenements qui se passe dans
+        cette classe.
+        """
         if event.type == pygame.KEYUP:
             if event.key == pygame.K_ESCAPE:
                 self.jeu.set_scene(MenuPrincipale(self.jeu))
@@ -114,9 +135,19 @@ class Intro:
                 
     
     def update(self, dt):
-        pass
+        """
+        Methode pour mettre a jour l'etat de la classe.
+        """
+        self.cultiste.update(dt)
     
     
     def dessiner(self, surface):
+        """
+        Methode qui gere l'affichage de la classe.
+        """
         surface.fill("black")
-        surface.blit(self.cultiste1, (self.jeu.get_largeur_ecran()//2 - 364, 500))
+        self.cultiste.dessiner(surface)
+        surface.blit(self.bulle, (400,200))
+        self.cultiste.texte(surface)
+        afficher_texte(self.texte3, self.jeu.get_largeur_ecran() - 750, 50, "white", surface, 40)
+        

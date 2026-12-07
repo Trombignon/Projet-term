@@ -68,6 +68,8 @@ def dessiner_bouton(texte, x, y, largeur, hauteur, couleur1, couleur2, couleurte
         couleur2 (tuple) : La couleur du bouton sous forme de tuple (R, G, B) lorsque la souris survole le bouton.
 
         couleurtexte (tuple) : La couleur du texte du bouton sous forme de tuple (R, G, B).
+        
+        fenetre: la surface sur laquelle le texte sera dessiner
 
         action (fonction, optionnel) : Une fonction à exécuter lorsque le bouton est cliqué. Par défaut, aucune action n'est exécutée.
     
@@ -106,7 +108,7 @@ def dessiner_bouton(texte, x, y, largeur, hauteur, couleur1, couleur2, couleurte
         
     
 
-def afficher_texte(texte, x, y, couleur, fenetre):
+def afficher_texte(texte, x, y, couleur, fenetre, taille = 33):
     """
     Cette fonction permet d'afficher du texte dans une fenêtre Pygame à partir d'une position donnée (x, y). Si une ligne de texte dépasse
     la largeur de la fenêtre, elle est automatiquement coupée et continuée à la ligne suivante.
@@ -120,8 +122,12 @@ def afficher_texte(texte, x, y, couleur, fenetre):
         y(int) : La position en pixels sur l'axe des ordonnées (vertical) où le texte commence à être affiché.
         
         couleur(tuple): Une couleur définie sous forme de tuple (R, G, B) pour la couleur du texte.
+        
+        fenetre: la surface ou sera dessiner le texte
+        
+        taille (int): taille du texte
     """
-    font = pygame.font.Font("../fonts/upheaval/upheavtt.ttf", 200)
+    font = pygame.font.Font("../fonts/upheaval/upheavtt.ttf", taille)
     mots = texte.split(' ')
     ligne_actuelle = ''
     y_offset = 0  
@@ -142,28 +148,37 @@ def afficher_texte(texte, x, y, couleur, fenetre):
         
     
 
-def display_text_animation(string, x, y, fenetre, previous_text="", previous_x=0, previous_y=0):
+def display_text_animation(string, x, y, fenetre, previous_text="", previous_x=0, previous_y=0, taille=33):
+    """
+    Methode pour animer du texte a partir d'une chaine de caracteres.
+    
+    Parametres:
+    string (str): chaines de caracteres
+    x, y (int): position x et y du texte
+    previous_texte (str): chaine de caracteres precedente
+    previous_x, previous_y (int): position de la chaine de caracteres precedente
+    taille (int): taille du texte
+    """
+    font = pygame.font.Font("../fonts/upheaval/upheavtt.ttf", taille)
     text = ""
-
+    
     for lettre in string:
         text += lettre
 
         # Redraw the bubble
-        fenetre.blit(image_text_bubble, (500, 50))
+        fenetre.blit(pygame.image.load("../images/text_bubble.png"), (400, 200))
 
         # Keep the previous text visible
         if previous_text:
-            previous_surface = font.render(previous_text, True, NOIR)
-            previous_rect = previous_surface.get_rect(
-                center=(previous_x, previous_y)
-            )
+            previous_surface = font.render(previous_text, True, "black")
+            previous_rect = previous_surface.get_rect(center=(previous_x, previous_y))
             fenetre.blit(previous_surface, previous_rect)
 
         # Draw the current animated text
-        text_surface = font.render(text, True, NOIR)
+        text_surface = font.render(text, True, "black")
         text_rect = text_surface.get_rect(center=(x, y))
         fenetre.blit(text_surface, text_rect)
-
+        
         pygame.display.flip()
 
         # Check events
