@@ -5,7 +5,7 @@ import pygame
 class Joueur:
 
     ### ---constructeur--- ###
-    def __init__(self, position_x:int, position_y:int, image):
+    def __init__(self, position_x:int, position_y:int):
         """
         constructeur de la classe joueur qui prend en entree les coordonnees (position_x,position_y) et image
 
@@ -13,8 +13,15 @@ class Joueur:
         """
         self.position_x = position_x #position horizontale
         self.position_y = position_y #position verticale
-        self.image = image
+        self.image1 = pygame.image.load("../images/PERSO-37.png")
+        self.image2 = pygame.image.load("../images/PERSO-38.png")
+        self.image = self.image1
         self.vitesse = 200# pixels par seconde
+        self.velocity_x = 0
+        self.velocity_y = 0
+        self.rect = self.image.get_rect()
+        self.rect.x = self.position_x
+        self.rect.y = self.position_y
         assert type(position_x) == int
         assert type(position_y) == int
 
@@ -27,7 +34,6 @@ class Joueur:
 
     def get_image(self):
         return self.image
-
 
     ### ---setters--- ###
     def set_position_x(self, nv_position_x):
@@ -42,21 +48,47 @@ class Joueur:
     
     ### ---methodes--- ###
     
-    def update(self, dt:float):
+    def update(self, dt:float,tiles):
+        self.horizontal_movement(dt)
+        self.checkCollisionsx(tiles)
+        self.vertical_movement(dt)
+        self.checkCollisionsy(tiles)
+        
+        
+        
+    def horizontal_movement(self, dt:float):  
         """
-        methode qui permet de deplacer le personnage sur la map
+        methode qui permet de deplacer le personnage sur l'axe des abscisses de la map
 
         entree: dt -> temps que dur un frame et donc a un impact sur la vitesse du perso
         """
+        
         touches = pygame.key.get_pressed()
+        self.velocity_x = 0
         if touches[pygame.K_LEFT]:
-            self.position_x -= self.vitesse*dt #va vers la gauche
+            self.velocity_x -= self.vitesse*dt #va vers la gauche
+            self.set_images(self.image2)
         if touches[pygame.K_RIGHT]:
-            self.position_x += self.vitesse*dt #va vers la droite
+            self.velocity_x += self.vitesse*dt #va vers la droite
+            self.set_images(self.image1)
+        self.position_x += self.velocity_x
+        self.rect.x = round(self.position_x)
+        
+
+        
+    def vertical_movement(self,dt:float):    
+        touches = pygame.key.get_pressed()
+        self.velocity_y = 0
         if touches[pygame.K_UP]:
-            self.position_y -= self.vitesse*dt #va vers le haut
+            self.velocity_y -= self.vitesse*dt #va vers le haut
         if touches[pygame.K_DOWN]:
-            self.position_y += self.vitesse*dt #va vers le bas
+            self.velocity_y += self.vitesse*dt #va vers le bas
+        self.position_y += self.velocity_y
+        self.rect.y = round(self.position_y)
+            
+        
+            
+        
 
 
     def dessiner(self, surface):
@@ -65,5 +97,38 @@ class Joueur:
         """
         surface.blit(self.image, (self.position_x, self.position_y))
 
-    def colision(self):
-        pass
+    
+    def get_hits(self,tiles):
+        hits = []
+        for tile in tiles:
+            if self.rect.colliderect(tile):
+                hits.append(tile)
+        return hits
+    
+    def checkCollisionsx(self,tiles):
+        collisions = self.get_hits(tiles)
+        for tile in collisions:
+            if self.velocity_x> 0 :
+                self.position_x = tile.rect.left - tile.rect.w
+                self.rect.x = self.position_x
+            elif self.velocity_x < 0 :
+                self.position_x = tile.rect.right
+                self.rect.x = self.position_x
+                
+                
+                
+    def checkCollisionsy(self,tiles):
+        collisions = self.get_hits(tiles)
+        for tile in collisions:
+            if self.velocity_y> 0 :
+                self.position_y = tile.rect.top - self.rect.h
+                self.rect.y = self.position_y
+            elif self.velocity_y < 0 :
+                self.position_y = tile.rect.bottom 
+                self.rect.y= self.position_y
+            
+          
+        
+        
+            
+
