@@ -3,7 +3,17 @@ from Outils import display_text_animation
 
 
 class Cultist:
+    """
+    classe qui définit le cultiste dans l'intro
+    """
     def __init__(self, position_x, position_y):
+        """
+        Constructeur pour initialiser l'image, la position, l'animation du cultiste et le texte
+        
+        Parametres:
+        position_x (int): la position x de l'image
+        position_y (int): la position y de l'image
+        """
         self.position_x = position_x #position horizontale
         self.position_y = position_y #position verticale
         self.image_cult_guy1 = pygame.image.load("../images/cult_guy1.png")
@@ -25,29 +35,53 @@ class Cultist:
         
     ### ---getters--- ###
     def get_position_x(self):
+        """
+        getter pour la position x
+        """
         return self.position_x
 
     def get_position_y(self):
+        """
+        getter pour la position y
+        """
         return self.position_y
 
     def get_image_cult_guy1(self):
+        """
+        getter pour l'image 1
+        """
         return self.image_cult_guy1
     
     def get_image_cult_guy2(self):
+        """
+        getter pour l'image 2
+        """
         return self.image_cult_guy2
 
 
     ### ---setters--- ###
     def set_position_x(self, nv_position_x):
+        """
+        setter pour changer la position x
+        """
         self.position_x = nv_position_x
 
     def set_position_y(self, nv_position_y):
+        """
+        setter pour changer la position y
+        """
         self.position_y = nv_position_y
 
     def set_image_cult_guy1(self, nv_image_cult_guy1):
+        """
+        setter pour changer l'image 1
+        """
         self.image_cult_guy1 = nv_image_cult_guy1
         
     def set_image_cult_guy2(self, nv_image_cult_guy2):
+        """
+        setter pour changer l'image 2
+        """
         self.image_cult_guy2 = nv_image_cult_guy2
         
     def update(self, dt):
@@ -81,6 +115,9 @@ class Cultist:
         
     
     def texte(self, surface):
+        """
+        permet d'afficher le texte caractère par caractère avec une animation
+        """
         font = pygame.font.Font("../fonts/upheaval/upheavtt.ttf", 33)
         
         if not self.texte1_affiche:
