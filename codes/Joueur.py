@@ -13,9 +13,13 @@ class Joueur:
         """
         self.position_x = position_x #position horizontale
         self.position_y = position_y #position verticale
+        
         self.image1 = pygame.image.load("../images/PERSO-37.png")
+        self.image1 = pygame.transform.scale(self.image1, (64, 96))
         self.image2 = pygame.image.load("../images/PERSO-38.png")
+        self.image2 = pygame.transform.scale(self.image2, (64, 96))
         self.image = self.image1
+        
         self.vitesse = 200# pixels par seconde
         self.velocity_x = 0
         self.velocity_y = 0
@@ -67,10 +71,10 @@ class Joueur:
         self.velocity_x = 0
         if touches[pygame.K_LEFT]:
             self.velocity_x -= self.vitesse*dt #va vers la gauche
-            self.set_images(self.image2)
+            self.set_image(self.image2)
         if touches[pygame.K_RIGHT]:
             self.velocity_x += self.vitesse*dt #va vers la droite
-            self.set_images(self.image1)
+            self.set_image(self.image1)
         self.position_x += self.velocity_x
         self.rect.x = round(self.position_x)
         
@@ -85,10 +89,6 @@ class Joueur:
             self.velocity_y += self.vitesse*dt #va vers le bas
         self.position_y += self.velocity_y
         self.rect.y = round(self.position_y)
-            
-        
-            
-        
 
 
     def dessiner(self, surface):
@@ -127,8 +127,3 @@ class Joueur:
                 self.position_y = tile.rect.bottom 
                 self.rect.y= self.position_y
             
-          
-        
-        
-            
-

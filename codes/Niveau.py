@@ -60,6 +60,9 @@ class Niveau:
         self.surface_niveau = pygame.Surface((self.largeur_niveau, self.hauteur_niveau), pygame.SRCALPHA)
         self.charger_niveau()
         
+    def get_niveau(self):
+        return self.niveau
+    
     
     def dessiner(self, surface):
         """
@@ -127,4 +130,4 @@ class Niveau:
         Methode pour dessiner toutes les tuiles sur une surface.
         """
         for tuile in self.niveau:
-                tuile.dessiner(self.surface_niveau)
+            tuile.dessiner(self.surface_niveau)

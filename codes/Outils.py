@@ -1,4 +1,4 @@
-import pygame, json, os
+import pygame, json, os, time
 
 class SpriteSheet:
     """
@@ -14,7 +14,7 @@ class SpriteSheet:
         self.nom_fichier = os.path.join("..", "images", "spritesheets", nom_fichier)
         self.spritesheet =  pygame.image.load(self.nom_fichier).convert_alpha()
         self.meta_data = self.nom_fichier.replace(".png", ".json")
-        #with open(self.meta_data) as fichier:
+        #with open(self.meta_data) as fichier:    # pas utile pour l'instant
             #self.donnees = json.load(fichier)
         
     
@@ -35,15 +35,16 @@ class SpriteSheet:
         return image
     
     
+    #-----methode inutile sans fichier json-----
     def parse(self, nom_image):
         pass
     
-    
-    def assigner_cle(self, nb_colones, nb_lignes):
+    #-----methode inutile sans fichier json-----
+    def assigner_cle(self, nb_colones, nb_lignes, taille=32):
         dico = {}
         for y in range(nb_lignes):
             for i in range(nb_colones):
-                dico[str(i)] = self.get_image(i*32,)
+                dico[str(i)] = self.get_image(i*taille, y*taille)
     
 
 def dessiner_bouton(texte, x, y, largeur, hauteur, couleur1, couleur2, couleurtexte, fenetre, action=None, visible=True):
@@ -94,7 +95,7 @@ def dessiner_bouton(texte, x, y, largeur, hauteur, couleur1, couleur2, couleurte
             action()
         
         elif clic[0] == 1 and action is None:
-            return True
+            return True # sera changer plus tard pour eviter de sortir du programme avant sa fin
             
     else:
         if visible:
