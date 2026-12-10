@@ -17,8 +17,7 @@ class SceneJeu:
         Prends en parametre l'objet Jeu()
         """
         self.jeu = jeu
-        self.image1 = pygame.image.load("../images/PERSO-37.png")
-        self.image1 = pygame.transform.scale(self.image1, (64, 48*2))
+
         self.perso1 = Joueur(50, 400)
         
         self.niveau_sols = Niveau("map_floor.csv", "spritesheet1.png", 50, 50)
