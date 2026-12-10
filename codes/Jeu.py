@@ -12,7 +12,7 @@ class Jeu:
     def __init__(self):
         """
         Constructeur qui initialise la variable pour faire tourner la boucle principale,
-        une surface sur laquelle tout est dessiner et la premiere scene.
+        la surface sur laquelle tout est dessiner et la premiere scene.
         
         Paramètres:
         Ne prends aucun paramètres.
@@ -21,6 +21,11 @@ class Jeu:
         
         self.taille_ecran = pygame.display.get_desktop_sizes()[0]
         self.ecran = pygame.display.set_mode(self.taille_ecran)
+        
+        self.icone = pygame.image.load("../images/cult_guy1.png")
+        pygame.display.set_icon(self.icone)
+        pygame.display.set_caption("Heaven's Gate")
+        
         self.clock = pygame.time.Clock()
         
         icone = pygame.image.load("../images/cult_guy1.png")
