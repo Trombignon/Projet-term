@@ -23,6 +23,10 @@ class Jeu:
         self.ecran = pygame.display.set_mode(self.taille_ecran)
         self.clock = pygame.time.Clock()
         
+        icone = pygame.image.load("../images/cult_guy1.png")
+        pygame.display.set_icon(icone)
+        pygame.display.set_caption("Heaven's Gate")
+        
         self.scene = MenuPrincipale(self)
         
     
